@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Shambhavi</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#0b0033,#000);
+font-family:Poppins,sans-serif;
+color:#fff;
+overflow:hidden;
+}
+
+/* Stars */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 3s infinite;
+opacity:.8;
+}
+@keyframes twinkle{
+50%{opacity:.2}
+}
+
+/* Gift */
+.gift{
+font-size:6em;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+50%{transform:translateY(-15px)}
+}
+
+/* Card */
+.card{
+display:none;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:25px;
+max-width:780px;
+max-height:85vh;
+overflow-y:auto;
+text-align:center;
+animation:fadeIn 2s;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px)}
+}
+
+/* Text */
+h1{color:#ffd700;font-size:3em}
+h2{color:#ffb6c1;font-size:1.8em}
+p{font-size:1.15em;line-height:1.9}
+
+/* Heartbeat lines */
+.emotion{
+opacity:0;
+margin:14px 0;
+}
+@keyframes heartbeat{
+0%{opacity:0;transform:scale(.9)}
+40%{opacity:1;transform:scale(1.08)}
+100%{opacity:1}
+}
+
+/* Heart */
+.heart{
+font-size:2.6em;
+animation:beat 1s infinite;
+}
+@keyframes beat{
+50%{transform:scale(1.3)}
+}
+
+/* Promise */
+footer em{
+display:block;
+opacity:0;
+margin-top:15px;
+animation:promise 3s forwards;
+animation-delay:3s;
+color:#ffd6e8;
+}
+@keyframes promise{
+to{opacity:1;transform:translateY(0)}
+}
+
+/* Fireworks */
+.firework{
+position:absolute;
+width:4px;
+height:4px;
+animation:explode 1.2s forwards;
+}
+@keyframes explode{
+to{transform:scale(20);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="music" loop>
+<source src="dil-kaa-jo-haal-hai.mp3">
+</audio>
+<audio id="beatSound">
+<source src="heartbeat.mp3">
+</audio>
+
+<!-- Stars -->
+<script>
+for(let i=0;i<100;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+</script>
+
+<!-- Gift -->
+<div class="gift" onclick="openGift()">🎁</div>
+
+<!-- Card -->
+<div class="card" id="card">
+<h1>🎆 Happy New Year 🎆</h1>
+<h2>Dear Shambhavi 💖</h2>
+
+<p>You were never just a friend — you became my comfort, my calm, and my strength.</p>
+<p>You stayed when life felt heavy, and that means everything to me.</p>
+
+<div id="lines">
+<p class="emotion">You are my calm in chaos.</p>
+<p class="emotion">With you, silence feels safe.</p>
+<p class="emotion">Some people feel like home — you are mine.</p>
+<p class="emotion">No matter what changes, you are my constant.</p>
+<p class="emotion">Our friendship is my forever comfort.</p>
+</div>
+
+<div class="heart">❤️</div>
+
+<footer>
+With all my heart,<br>
+<strong>Kavan</strong>
+<em>
+“No matter where life takes us, I promise I’ll always be there for you —
+just like you’ve always been there for me.”
+</em>
+</footer>
+</div>
+
+<script>
+const music=document.getElementById("music");
+const beat=document.getElementById("beatSound");
+
+function openGift(){
+document.querySelector(".gift").style.display="none";
+document.getElementById("card").style.display="block";
+music.play();
+playEmotions();
+}
+
+function playEmotions(){
+document.querySelectorAll(".emotion").forEach((e,i)=>{
+setTimeout(()=>{
+e.style.animation="heartbeat 1.8s forwards";
+beat.currentTime=0;
+beat.play();
+firework();
+},i*1500);
+});
+}
+
+function firework(){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.boxShadow="0 0 10px #ff0,20px 0 #f00,-20px 0 #0ff,0 20px #0f0";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1200);
+}
+</script>
+
+</body>
+</html>
